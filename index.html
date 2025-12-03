@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigarea în Internet: Browser, Instrumente și Securitate</title>
+    <!-- Încarcă Tailwind CSS pentru design rapid și modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Configurarea fontului Inter la nivel global și culori de bază */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9; /* Gri deschis pentru fundal */
+            color: #1f2937; /* Text închis la culoare */
+            scroll-behavior: smooth; /* Scroll lin pentru navigare */
+        }
+        /* Stiluri pentru fiecare secțiune-slide */
+        .slide {
+            min-height: 80vh; /* Asigură că fiecare slide ocupă majoritatea înălțimii vizibile */
+            padding: 4rem 1rem;
+            margin-bottom: 2rem;
+            border-radius: 1.5rem; /* Colțuri rotunjite */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Umbră subtilă */
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            background-color: white;
+        }
+        .slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        /* Stil pentru hyperlinkurile din slide-uri */
+        .slide a {
+            color: #0d9488; /* Culoare Teal închis */
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid #6ee7b7; /* Subliniere frumoasă */
+            transition: all 0.2s;
+        }
+        .slide a:hover {
+            color: #10b981;
+            border-bottom-color: #0d9488;
+        }
+        /* Meniul lateral fix */
+        #toc-menu {
+            position: fixed;
+            top: 50%;
+            left: 1rem;
+            transform: translateY(-50%);
+            z-index: 50;
+        }
+        /* Butoane de navigare din meniul lateral */
+        .toc-item {
+            display: block;
+            width: 1rem;
+            height: 1rem;
+            margin-bottom: 0.75rem;
+            border-radius: 50%;
+            background-color: #9ca3af; /* Gri standard */
+            transition: background-color 0.2s ease-in-out, transform 0.2s ease-in-out;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .toc-item.active {
+            background-color: #0d9488; /* Teal activ */
+            transform: scale(1.2);
+        }
+        .toc-item:hover {
+            background-color: #10b981;
+        }
+        /* Stiluri specifice pentru secțiunea de titlu */
+        #slide-1 {
+            background: linear-gradient(135deg, #10b981, #06b6d4); /* Gradient Teal-Cyan */
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <!-- Meniu de Navigare Fix (TOC) -->
+    <div id="toc-menu" class="hidden md:block">
+        <!-- Generat de JavaScript pentru cele 15 slide-uri -->
+    </div>
+
+    <main class="max-w-4xl mx-auto">
+        
+        <!-- SLIDE 1: INTRODUCERE -->
+        <section id="slide-1" class="slide shadow-xl">
+            <div class="p-8">
+                <h1 class="text-6xl md:text-8xl font-black mb-4">
+                    🌐 Navigarea în Internet
+                </h1>
+                <h2 class="text-2xl md:text-3xl font-light mb-8">
+                    Noțiunea de Browser • Cele mai Vestite Browsere • Instrumentele unui Browser
+                </h2>
+                <p class="text-xl md:text-2xl font-normal max-w-2xl mx-auto leading-relaxed opacity-90">
+                    Această lucrare prezintă principalele concepte legate de modul în care utilizatorii accesează informația pe internet, cum funcționează browserele web, ce tipuri de browsere sunt populare în prezent și ce instrumente oferă acestea pentru o navigare eficientă și sigură.
+                </p>
+                <div class="mt-12">
+                    <a href="#slide-2" class="px-6 py-3 bg-white text-teal-600 font-bold rounded-full text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+                        Începe Prezentarea ↓
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: CE ESTE INTERNETUL? -->
+        <section id="slide-2" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600">
+                💻 Ce este Internetul?
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Internetul este o rețea globală uriașă, formată din milioane de calculatoare interconectate, care comunică între ele folosind protocoale standardizate. Internetul permite distribuirea rapidă a informațiilor, comunicarea în timp real, partajarea fișierelor, comerțul electronic, învățarea online și accesul la servicii digitale.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed border-l-4 border-teal-400 pl-4 bg-gray-50 p-4 rounded-lg">
+                Internetul este alcătuit dintr-o infrastructură complexă de servere, cabluri, routere și centre de date. Această rețea funcționează 24/7 și este baza majorității activităților moderne: rețele sociale, e-mail, aplicații, servicii cloud și platforme multimedia. În esență, Internetul conectează lumea și face ca informația să fie accesibilă oriunde există o conexiune.
+            </p>
+        </section>
+
+        <!-- SLIDE 3: CE ÎNSEAMNĂ NAVIGAREA PE INTERNET? -->
+        <section id="slide-3" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600">
+                🧭 Ce înseamnă Navigarea pe Internet?
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Navigarea pe internet reprezintă procesul de explorare a site-urilor web folosind un browser. Atunci când utilizatorul introduce o adresă web sau face clic pe un link, browserul trimite o cerere unui server, iar serverul răspunde cu pagina solicitată.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed">
+                Navigarea implică parcurgerea diferitelor pagini, accesarea meniurilor, căutarea informațiilor, vizionarea conținutului multimedia, descărcarea fișierelor sau interacțiunea cu aplicațiile web. Navigarea eficientă presupune cunoașterea structurii paginilor, utilizarea corectă a taburilor, linkurilor, butoanelor și funcțiilor browserului.
+            </p>
+        </section>
+
+        <!-- SLIDE 4: CE ESTE UN BROWSER? -->
+        <section id="slide-4" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600">
+                🖥️ Ce este un Browser?
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Browserul web este o aplicație software care permite accesarea, afișarea și interacționarea cu paginile web. El interpretează limbajele HTML, CSS și JavaScript și transformă codul într-o interfață vizuală familiară utilizatorilor. Fără browser, paginile web nu ar putea fi înțelese.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed border-l-4 border-blue-400 pl-4 bg-blue-50 p-4 rounded-lg">
+                Un browser are rolul de a comunica cu serverele, de a descărca resursele (texte, imagini, videoclipuri) și de a le afișa ordonat. Pe lângă afișare, browserul oferă funcții de securitate, protecție împotriva site-urilor periculoase, salvare de parole, sincronizare pe mai multe dispozitive și extensii pentru personalizare.
+            </p>
+        </section>
+
+        <!-- SLIDE 5: CELE MAI VESTITE BROWSERE -->
+        <section id="slide-5" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600">
+                ⭐ Cele mai Vestite Browsere
+            </h2>
+            <p class="text-lg md:text-xl mb-6 leading-relaxed">
+                Browsere moderne au apărut pentru a permite utilizatorilor un acces rapid și simplu la internet. Fiecare browser are avantaje diferite: viteză, securitate, consum de resurse, extensii, personalizare sau compatibilitate cu diverse sisteme.
+            </p>
+            <ul class="list-disc ml-6 text-lg md:text-xl space-y-3">
+                <li><strong class="text-blue-600">Google Chrome:</strong> cel mai folosit la nivel mondial datorită vitezei și integrării cu serviciile Google.</li>
+                <li><strong class="text-orange-600">Mozilla Firefox:</strong> apreciat pentru protecția vieții private și libertatea oferită utilizatorilor.</li>
+                <li><strong class="text-sky-600">Microsoft Edge:</strong> integrat în Windows și optimizat pentru performanță ridicată.</li>
+                <li><strong class="text-yellow-600">Safari:</strong> dedicat dispozitivelor Apple și cunoscut pentru eficiență energetică.</li>
+                <li><strong class="text-red-600">Opera:</strong> cu funcții unice precum VPN gratuit și blocator de reclame.</li>
+            </ul>
+        </section>
+
+        <!-- SLIDE 6: GOOGLE CHROME -->
+        <section id="slide-6" class="slide flex flex-col justify-center bg-gray-50">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-blue-600 flex items-center">
+                <span class="text-5xl mr-3">🔴🔵🟡🟢</span> Google Chrome
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Google Chrome a fost lansat în 2008 și este în prezent cel mai popular browser de pe piață. Se remarcă prin motorul său rapid de randare, numit **Blink**, care asigură încărcarea rapidă a paginilor. Chrome permite instalarea a mii de extensii, sincronizare între dispozitive prin contul Google, și oferă un design simplu, curat.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed">
+                Chrome dispune de protecție avansată împotriva site-urilor malițioase, actualizări automate și un sistem performant de management al memoriei. Este compatibil cu toate platformele: Windows, macOS, Linux, Android și iOS.
+            </p>
+            <p class="mt-4"><strong class="text-teal-600">Hyperlink oficial:</strong> <a href="https://www.google.com/chrome/" target="_blank">https://www.google.com/chrome/</a></p>
+        </section>
+
+        <!-- SLIDE 7: MOZILLA FIREFOX -->
+        <section id="slide-7" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-orange-600 flex items-center">
+                <span class="text-5xl mr-3">🦊🔥</span> Mozilla Firefox
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Mozilla Firefox este un browser **open-source** dezvoltat de Fundația Mozilla. Firefox pune accent puternic pe securitatea datelor și confidențialitate. Funcția **Enhanced Tracking Protection** blochează automat cookie-urile de urmărire și elementele care colectează date personale.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed">
+                Firefox este foarte personalizabil, având teme, extensii, meniuri ajustabile și un motor de randare propriu, numit **Gecko**. Este recunoscut pentru consumul redus de resurse și pentru faptul că nu este controlat de o corporație, ci de o organizație non-profit.
+            </p>
+            <p class="mt-4"><strong class="text-teal-600">Hyperlink:</strong> <a href="https://www.mozilla.org/firefox/" target="_blank">https://www.mozilla.org/firefox/</a></p>
+        </section>
+
+        <!-- SLIDE 8: MICROSOFT EDGE -->
+        <section id="slide-8" class="slide flex flex-col justify-center bg-gray-50">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-sky-600 flex items-center">
+                <span class="text-5xl mr-3">🟦</span> Microsoft Edge
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Microsoft Edge este browserul modern dezvoltat de Microsoft, bazat pe aceeași platformă ca Google Chrome — **Chromium**. Aceasta îi permite să fie rapid, compatibil cu majoritatea site-urilor și extensiilor și să consume mai puțină memorie decât Chrome.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed">
+                Edge oferă funcții speciale precum **modul de lectură**, colecții pentru organizarea paginilor, protecție avansată împotriva tracking-ului și integrare completă cu Windows 10 și Windows 11. Este ideal pentru utilizatorii care doresc performanță stabilă și un consum redus de baterie pe laptopuri.
+            </p>
+            <p class="mt-4"><strong class="text-teal-600">Hyperlink:</strong> <a href="https://www.microsoft.com/edge/" target="_blank">https://www.microsoft.com/edge/</a></p>
+        </section>
+
+        <!-- SLIDE 9: SAFARI -->
+        <section id="slide-9" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-gray-800 flex items-center">
+                <span class="text-5xl mr-3">🧭🍎</span> Safari
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Safari este browserul oficial al dispozitivelor Apple: iPhone, MacBook, iMac, iPad. Acesta este **optimizat pentru performanță pe hardware-ul Apple** și este considerat cel mai eficient din punct de vedere energetic, permițând o autonomie mai mare a bateriei.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed">
+                Safari folosește motorul de randare **WebKit**, dezvoltat inițial chiar de Apple. Browserul include funcții precum blocarea inteligentă a trackerelor, sincronizare prin iCloud, modul Reader și suport excelent pentru gesturi tactile.
+            </p>
+            <p class="mt-4"><strong class="text-teal-600">Hyperlink:</strong> <a href="https://www.apple.com/safari/" target="_blank">https://www.apple.com/safari/</a></p>
+        </section>
+
+        <!-- SLIDE 10: OPERA -->
+        <section id="slide-10" class="slide flex flex-col justify-center bg-gray-50">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-red-600 flex items-center">
+                <span class="text-5xl mr-3">⭕</span> Opera
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Opera este un browser foarte apreciat de utilizatorii care doresc **funcții integrate suplimentare**. Browserul include un **VPN gratuit** care poate îmbunătăți confidențialitatea, un **ad-blocker** încorporat, **baterie saver** și o bara laterală cu acces rapid la WhatsApp, Facebook Messenger și alte aplicații.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed">
+                Opera folosește motorul Blink, ceea ce îl face rapid și compatibil cu extensii Chrome. De asemenea, oferă un design modern și un modul dedicat gamerilor — **Opera GX**.
+            </p>
+            <p class="mt-4"><strong class="text-teal-600">Hyperlink:</strong> <a href="https://www.opera.com/" target="_blank">https://www.opera.com/</a></p>
+        </section>
+
+        <!-- SLIDE 11: INSTRUMENTELE UNUI BROWSER -->
+        <section id="slide-11" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600 flex items-center">
+                <span class="text-5xl mr-3">🛠️</span> Instrumentele unui Browser
+            </h2>
+            <p class="text-xl font-semibold mb-6">
+                Un browser modern include o serie de instrumente esențiale:
+            </p>
+            <div class="grid md:grid-cols-2 gap-6 text-lg md:text-xl">
+                <ul class="space-y-3 list-disc ml-6">
+                    <li><strong class="text-teal-700">Bara de adrese (URL bar)</strong> — permite introducerea adreselor web sau efectuarea căutărilor.</li>
+                    <li><strong class="text-teal-700">Taburi multiple</strong> — utilizatorul poate deschide simultan mai multe pagini.</li>
+                    <li><strong class="text-teal-700">Butoane de navigare:</strong> Back, Forward, Reload — pentru controlul paginilor vizitate.</li>
+                    <li><strong class="text-teal-700">Bookmark-uri</strong> — permit salvarea site-urilor preferate.</li>
+                </ul>
+                <ul class="space-y-3 list-disc ml-6">
+                    <li><strong class="text-teal-700">History</strong> — afișează toate paginile vizitate anterior.</li>
+                    <li><strong class="text-teal-700">Download manager</strong> — gestionează fișierele descărcate.</li>
+                    <li><strong class="text-teal-700">Setări de confidențialitate și securitate</strong> — control asupra datelor personale.</li>
+                    <li><strong class="text-teal-700">Extensii și pluginuri</strong> — adaugă funcții suplimentare.</li>
+                </ul>
+            </div>
+            <p class="mt-6 text-lg md:text-xl">
+                Aceste instrumente ajută utilizatorul să navigheze ușor, să organizeze informațiile și să acceseze rapid resursele dorite.
+            </p>
+        </section>
+
+        <!-- SLIDE 12: BARA DE ADRESE ȘI CĂUTAREA -->
+        <section id="slide-12" class="slide flex flex-col justify-center bg-gray-50">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600 flex items-center">
+                <span class="text-5xl mr-3">🔍</span> Bara de Adrese și Căutarea
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Bara de adrese are un rol dublu: permite introducerea directă a URL-urilor și funcționează ca motor de căutare. De exemplu, dacă utilizatorul tastează doar „Wikipedia”, browserul trimite această expresie către motorul de căutare implicit (Google, Bing etc.) și afișează rezultatele.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed border-l-4 border-teal-300 pl-4 bg-white p-4 rounded-lg">
+                Când introduci un URL complet, precum <code class="bg-gray-200 rounded p-1">https://www.wikipedia.org</code>, browserul trimite o cerere HTTP sau HTTPS către serverul Wikipedia, care răspunde cu pagina web. Bara de adrese mai poate afișa și informații despre securitatea site-ului (<strong class="text-green-600">lacătul SSL</strong>).
+            </p>
+        </section>
+
+        <!-- SLIDE 13: HYPERLINKURILE -->
+        <section id="slide-13" class="slide flex flex-col justify-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-teal-600 flex items-center">
+                <span class="text-5xl mr-3">🔗</span> Hyperlinkurile
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Hyperlinkurile sunt elemente de legătură care permit trecerea de la o pagină la alta sau de la un site la altul. Ele pot fi sub formă de:
+            </p>
+            <ul class="list-disc ml-6 text-lg md:text-xl space-y-2">
+                <li>text subliniat</li>
+                <li>imagini</li>
+                <li>butoane interactive</li>
+                <li>bannere publicitare</li>
+            </ul>
+            <p class="mt-4 text-lg md:text-xl leading-relaxed">
+                Un hyperlink conține un URL care indică destinația. Printr-un singur clic, utilizatorul poate accesa resurse noi, poate descărca fișiere sau poate naviga între capitolele unui site. **Hyperlinkurile sunt fundamentul web-ului** și sunt cel mai utilizat instrument de navigare.
+            </p>
+            <p class="mt-4"><strong class="text-teal-600">Exemplu:</strong> <a href="https://www.google.com" target="_blank">https://www.google.com</a></p>
+        </section>
+
+        <!-- SLIDE 14: NAVIGAREA ÎN SIGURANȚĂ -->
+        <section id="slide-14" class="slide flex flex-col justify-center bg-red-50">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 text-red-600 flex items-center">
+                <span class="text-5xl mr-3">🔒</span> Navigarea în Siguranță
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed">
+                Navigarea în siguranță presupune protejarea datelor personale și evitarea site-urilor periculoase. Pentru asta, se recomandă:
+            </p>
+            <ul class="list-disc ml-6 text-lg md:text-xl space-y-2 font-medium">
+                <li class="text-red-700">Accesarea doar a site-urilor cu <strong class="text-green-600">HTTPS</strong>, simbolizat prin lacăt.</li>
+                <li class="text-red-700">Evitarea linkurilor dubioase din e-mailuri sau rețele sociale.</li>
+                <li class="text-red-700">Actualizarea constantă a browserului pentru a primi patch-uri de securitate.</li>
+                <li class="text-red-700">Folosirea extensiilor precum ad-blocker, anti-tracking sau antivirus web.</li>
+                <li class="text-red-700">Activarea modului <strong class="text-gray-700">Incognito</strong> atunci când nu dorești salvarea istoricului.</li>
+            </ul>
+            <p class="mt-4 text-lg md:text-xl leading-relaxed border-t pt-4 border-red-300">
+                De asemenea, este important să nu introduci date personale pe site-uri necunoscute și să verifici autenticitatea înainte de a face plăți online.
+            </p>
+        </section>
+
+        <!-- SLIDE 15: CONCLUZIE -->
+        <section id="slide-15" class="slide flex flex-col justify-center bg-teal-600 text-white min-h-[60vh]">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 flex items-center">
+                <span class="text-5xl mr-3">✅</span> Concluzie
+            </h2>
+            <p class="text-lg md:text-xl mb-4 leading-relaxed font-light">
+                Browserul este instrumentul principal prin care navigăm în internet. Cunoașterea celor mai vestite browsere, împreună cu înțelegerea funcțiilor lor, permite utilizatorului să navigheze rapid, eficient și în deplină siguranță.
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed font-semibold border-t pt-4 border-teal-400">
+                Navigarea pe internet devine mult mai ușoară atunci când utilizatorul știe să folosească hyperlinkurile, taburile, bara de adrese și setările de securitate. Internetul oferă acces la o cantitate imensă de informații, iar browserul este poarta care face posibilă această explorare.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        // Array cu titlurile scurte pentru meniul lateral (TOC)
+        const slideTitles = [
+            "Intro & Scop", "Ce e Internetul?", "Navigare pe Internet", "Ce e Browserul?", 
+            "Vestite Browsere", "Google Chrome", "Mozilla Firefox", "Microsoft Edge", 
+            "Safari", "Opera", "Instrumente", "Bara & Căutarea", "Hyperlinkurile", 
+            "Navigare Sigură", "Final"
+        ];
+        
+        const tocMenu = document.getElementById('toc-menu');
+        const slides = document.querySelectorAll('.slide');
+
+        // 1. Generează meniul lateral (TOC)
+        slides.forEach((slide, index) => {
+            const link = document.createElement('a');
+            link.href = `#${slide.id}`;
+            link.title = slideTitles[index] || `Slide ${index + 1}`;
+            link.className = 'toc-item';
+            link.setAttribute('data-slide-id', slide.id);
+            tocMenu.appendChild(link);
+        });
+
+        const tocItems = document.querySelectorAll('.toc-item');
+
+        // 2. Funcție pentru a activa/dezactiva butonul din TOC
+        function updateActiveSlide() {
+            let activeSlideId = 'slide-1'; // Default la început
+
+            slides.forEach(slide => {
+                const rect = slide.getBoundingClientRect();
+                // Verifică dacă partea de sus a slide-ului este vizibilă
+                if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                    activeSlideId = slide.id;
+                }
+            });
+
+            // Actualizează clasa 'active'
+            tocItems.forEach(item => {
+                if (item.getAttribute('data-slide-id') === activeSlideId) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // 3. Ascultă evenimentul de scroll
+        window.addEventListener('scroll', updateActiveSlide);
+        // Rulează la încărcare pentru a seta butonul activ inițial
+        window.addEventListener('load', updateActiveSlide);
+
+        // 4. Implementează scroll-ul lin la click
+        tocItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-slide-id');
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Actualizează vizual imediat ce se face click
+                    tocItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
